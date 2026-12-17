@@ -67,7 +67,7 @@ export const hero = {
   label: "digital marketing strategist · kerala, india",
   headlineLine1: "I turn ad spend",
   headlineLine2: "into *real leads.*",
-  sub: "Hi, I'm Syed Nazil. 2 years running Meta Ads, social media and websites for brands across India and the GCC — Dubai, Abu Dhabi, Oman, Qatar and Bahrain.",
+  sub: "Hi, I'm Syed Nazil. I've spent two years running Meta Ads, social media and websites for brands across India and the GCC — Dubai, Abu Dhabi, Oman, Qatar and Bahrain.",
   primaryCta: "See my work",
   secondaryCta: "Let's talk",
   portrait: {
