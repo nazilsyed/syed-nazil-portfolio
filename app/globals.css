@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0612;
+  --color-ink-2: #140b22;
+  --color-ink-3: #1d1130;
+  --color-purple: #7b2ff7;
+  --color-purple-deep: #4b12a8;
+  --color-purple-light: #9b4dff;
+  --color-lime: #c6ff3d;
+  --color-fg: #f5f3fa;
+  --color-muted: #a99bbf;
+  --color-line: rgb(255 255 255 / 0.08);
+
+  --font-display: var(--font-clash), "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --radius-card: 24px;
+  --container-site: 1240px;
+
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink text-fg font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+  /* "[ label ]" section labels */
+  .label {
+    @apply font-sans text-[13px] font-medium tracking-[0.08em] text-muted lowercase;
+  }
+  .display {
+    @apply font-display font-semibold tracking-[-0.022em] leading-[0.95];
+    word-spacing: 0.06em;
+  }
+  /* italic emphasis word inside headlines */
+  .em {
+    @apply font-serif font-normal italic tracking-[-0.01em];
+    background: linear-gradient(100deg, #c6ff3d 0%, #e3ff9c 45%, #b67dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em;
+  }
+  .card {
+    @apply relative rounded-card border border-line bg-ink-2;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgb(255 255 255 / 0.18);
+    box-shadow: inset 0 0 0 1px rgb(155 77 255 / 0.12), inset 0 0 60px rgb(123 47 247 / 0.12);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-300;
+  }
+  .btn-lime {
+    @apply bg-lime text-ink hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(198,255,61,0.6)];
+  }
+  .btn-ghost {
+    @apply border border-white/15 text-fg hover:border-white/40 hover:bg-white/5;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12.5px] font-medium text-fg/90;
+  }
+  /* Screenshot of white UI placed inside a dark padded frame */
+  .shot {
+    @apply relative block overflow-hidden rounded-[14px] border border-white/10 bg-white;
+  }
+  .marquee-word {
+    color: #7e7096;
+  }
+  .marquee-word:hover {
+    color: var(--color-fg);
+  }
+}
+
+/* Website card: screenshot scrolls inside the browser frame on hover */
+.site-scroll {
+  object-position: top;
+  transition: object-position 7s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.group:hover .site-scroll,
+.group:focus-within .site-scroll {
+  object-position: bottom;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
