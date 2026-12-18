@@ -77,7 +77,7 @@ export const hero = {
   waves: "/assets/brand/neon-wave-lines.webp",
   silk: "/assets/brand/purple-silk-background.webp",
   kpis: [
-    { value: 2655, label: "qualified leads generated", note: "Elixir Softwares, GCC" },
+    { value: 4100, suffix: "+", label: "total leads generated", note: "across India & GCC" },
     { value: 12.4, decimals: 1, suffix: "L+", label: "ad impressions delivered", note: "across 4 GCC markets" },
     { value: 5.3, decimals: 1, prefix: "₹", suffix: "L+", label: "ad spend managed", note: "Meta Ads" },
     { value: 1.2, decimals: 1, suffix: "M+", label: "organic reach", note: "Healing Hands" },
