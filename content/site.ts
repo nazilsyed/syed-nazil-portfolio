@@ -244,6 +244,16 @@ const surplus = {
   sales: { src: `${up}/surplus/shopify-sales-1lakh.webp`, alt: "Shopify analytics for Surplus: ₹1,46,652 in sales attributed to marketing, 109 orders from Instagram" },
   products: { src: `${up}/surplus/shopify-products.webp`, alt: "Surplus Shopify store product catalogue set up and managed by Syed Nazil" },
 };
+const baseBuilders = {
+  table: {
+    src: `${up}/base-builders/campaign-table.webp`,
+    alt: "Meta Ads Manager campaign table for BASE Builders showing 15 campaigns and ₹9,855.87 total spend",
+  },
+  adResult: {
+    src: `${up}/base-builders/ads-result-1.webp`,
+    alt: "Meta Ads performance overview for BASE Builders UAE B2C campaign: 52 messaging conversations started at ₹104.49 each from ₹5,433.49 spend",
+  },
+};
 
 export const upleadsWork = {
   label: "02 — client work @ upleads",
@@ -291,6 +301,17 @@ export const upleadsWork = {
       highlight: "₹1 lakh+ in sales from ~₹27,000 ad spend in 1.5 months (~3.7× return).",
       shots: [surplus.sales, surplus.products],
       gallery: [surplus.sales, surplus.products],
+    },
+    {
+      id: "base-builders",
+      client: "BASE Builders & Interiors",
+      industry: "Architecture, interiors & construction · India & UAE",
+      roles: ["Meta Ads", "Lead generation", "Strategy"],
+      result:
+        "Ran targeted B2C, B2B and hiring Meta Ads campaigns across India and the UAE, generating consistent enquiries at a low cost per lead.",
+      highlight: "182 leads from ~₹10,000 ad spend in 1.5 months.",
+      shots: [baseBuilders.table, baseBuilders.adResult],
+      gallery: [baseBuilders.table, baseBuilders.adResult],
     },
   ] satisfies CaseStudy[],
 };
